@@ -1,0 +1,8 @@
+# The workspace a service archetype renders, cut down to what the library's crate inherits.
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
