@@ -1,0 +1,18 @@
+---
+description: "azure blob probe — renders the library into a minimal Cargo workspace"
+summary: >
+  The library renders one crate, which compiles only inside a workspace that supplies
+  `version.workspace` and `edition.workspace`. This probe is that workspace: a root Cargo.toml,
+  a Dockerfile that checks it, and the library under test rendered beside them, the way a service
+  archetype composes it.
+
+requires:
+  archetect: "3.0.0"
+
+catalog:
+  rust-resource-azure-blob:
+    # Relative local source: resolves against THIS manifest's directory, so the proof renders the
+    # checkout under test, never a released tag.
+    source: "../../.."
+    library: true
+    show: false

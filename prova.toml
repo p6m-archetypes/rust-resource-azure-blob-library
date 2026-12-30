@@ -1,0 +1,23 @@
+# Proofs for this library. Run `prova` from the repository root.
+#
+# The library renders one Cargo crate into a service workspace. The proof renders it through a
+# probe archetype (proofs/fixtures/probe) and type-checks the result in the Rust toolchain image,
+# so the host needs docker and no Rust toolchain.
+[requires]
+prova = ">= 0.30"
+
+[run]
+proofs = ["proofs"]
+
+# In CI docker is guaranteed, so a runner without it fails the run instead of skipping the
+# compile proof and exiting green.
+[profiles.ci]
+format = "json"
+must_run = ["docker"]
+
+# The design docs are the spec: each normative sentence carries a `<!-- claim: id -->` anchor,
+# and each proof names the claim it proves with `covers`. `prova owed` lists claims no proof
+# covers; `prova specs backfill` lists proofs no claim backs.
+[[specs.source]]
+type = "directory"
+path = "docs/design"

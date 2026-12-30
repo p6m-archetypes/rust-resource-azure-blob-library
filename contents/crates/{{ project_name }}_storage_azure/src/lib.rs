@@ -10,7 +10,7 @@ pub use azure_storage_blobs::prelude::BlobServiceClient as AzureBlobClient;
 pub fn connect(settings: &StorageAzureSettings) -> Result<AzureBlobClient> {
     let credentials = StorageCredentials::access_key(
         &settings.account_name,
-        &settings.account_key,
+        settings.account_key.clone(),
     );
     let client = ClientBuilder::with_location(
         CloudLocation::Custom {
